@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 오키나와 가족여행 일정</title>
+<meta name="description" content="2027년 2월 17일~20일 오키나와 가족여행 날짜별 일정과 구글 지도 길찾기">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Atheros Design System / Light */
+  --color-bg-page:#f8f9fb;
+  --color-bg-surface:#ffffff;
+  --color-bg-subtle:#f1f3f6;
+  --color-bg-muted:#e4e7ec;
+  --color-bg-brand:#2850d6;
+  --color-bg-brand-hover:#213fad;
+  --color-bg-brand-subtle:#eef4ff;
+  --color-bg-warning-subtle:#fffaeb;
+  --color-text-primary:#101828;
+  --color-text-secondary:#475467;
+  --color-text-tertiary:#667085;
+  --color-text-disabled:#98a2b3;
+  --color-text-on-brand:#ffffff;
+  --color-text-brand:#213fad;
+  --color-text-warning:#b54708;
+  --color-border-default:#d0d5dd;
+  --color-border-strong:#667085;
+  --color-border-subtle:#e4e7ec;
+  --color-border-brand:#2850d6;
+  --color-border-focus:#3a6bf0;
+  --font-family-sans:"Noto Sans KR","Malgun Gothic",sans-serif;
+  --font-size-xs:12px;--font-size-sm:14px;--font-size-md:16px;--font-size-lg:18px;--font-size-xl:20px;--font-size-2xl:24px;--font-size-3xl:30px;--font-size-4xl:36px;
+  --font-line-height-xs:16px;--font-line-height-sm:20px;--font-line-height-md:24px;--font-line-height-lg:28px;--font-line-height-xl:32px;--font-line-height-2xl:38px;--font-line-height-3xl:44px;
+  --spacing-2xs:2px;--spacing-xs:4px;--spacing-sm:8px;--spacing-md:12px;--spacing-lg:16px;--spacing-xl:24px;--spacing-2xl:32px;--spacing-3xl:48px;--spacing-4xl:64px;
+  --radius-sm:4px;--radius-md:8px;--radius-lg:12px;--radius-full:9999px;
+  --size-control-md:40px;--size-control-lg:48px;
+  --elevation-md:0 4px 8px -2px #1018281A,0 2px 4px -2px #1018280F;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--color-bg-page);color:var(--color-text-primary);font-family:var(--font-family-sans);font-size:var(--font-size-md);line-height:var(--font-line-height-md);word-break:keep-all}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--color-border-focus);outline-offset:2px}
+.skip-link{position:absolute;left:var(--spacing-sm);top:-64px;background:var(--color-bg-brand);color:var(--color-text-on-brand);padding:var(--spacing-md) var(--spacing-lg);border-radius:var(--radius-md);z-index:100}
+.skip-link:focus{top:var(--spacing-sm)}
+.wrap{max-width:760px;margin:0 auto;padding:0 var(--spacing-lg)}
+
+/* Badge */
+.badge{display:inline-flex;align-items:center;align-self:flex-start;padding:var(--spacing-2xs) var(--spacing-sm);border-radius:var(--radius-full);font-size:var(--font-size-xs);line-height:var(--font-line-height-xs);font-weight:500;white-space:nowrap}
+.badge-brand{background:var(--color-bg-brand-subtle);color:var(--color-text-brand)}
+.badge-warning{background:var(--color-bg-warning-subtle);color:var(--color-text-warning)}
+
+/* Button */
+.map-actions{display:flex;flex-wrap:wrap;gap:var(--spacing-sm);margin-top:var(--spacing-md)}
+.btn-map,.btn-route{display:inline-flex;align-items:center;justify-content:center;gap:var(--spacing-sm);height:var(--size-control-md);padding:0 var(--spacing-lg);border-radius:var(--radius-md);font-size:var(--font-size-sm);line-height:var(--font-line-height-sm);font-weight:500;text-decoration:none;white-space:nowrap}
+.btn-map{background:var(--color-bg-brand);color:var(--color-text-on-brand);border:1px solid var(--color-bg-brand)}
+.btn-map:hover{background:var(--color-bg-brand-hover);border-color:var(--color-bg-brand-hover)}
+.btn-route{background:var(--color-bg-surface);color:var(--color-text-primary);border:1px solid var(--color-border-default)}
+.btn-route:hover{background:var(--color-bg-subtle);border-color:var(--color-border-strong)}
+
+/* Header */
+.site-header{background:var(--color-bg-brand);color:var(--color-text-on-brand);padding:var(--spacing-2xl) 0}
+.trip-year{margin:0 0 var(--spacing-xs);font-size:var(--font-size-sm);line-height:var(--font-line-height-sm);font-weight:500}
+.trip-title{margin:0;font-size:var(--font-size-3xl);line-height:var(--font-line-height-2xl);font-weight:700}
+.trip-dates{margin:var(--spacing-md) 0 0;font-size:var(--font-size-lg);line-height:var(--font-line-height-lg);font-weight:500}
+.trip-meta{margin:var(--spacing-xs) 0 0}
+
+.section-title{margin:0 0 var(--spacing-lg);font-size:var(--font-size-2xl);line-height:var(--font-line-height-xl);font-weight:700}
+
+/* Info (Card: Outlined) */
+.info-section{padding:var(--spacing-2xl) 0 var(--spacing-sm)}
+.info-grid{display:grid;gap:var(--spacing-md)}
+.info-card{background:var(--color-bg-surface);border:1px solid var(--color-border-default);border-radius:var(--radius-lg);padding:var(--spacing-xl)}
+.info-card h3{margin:0 0 var(--spacing-md);font-size:var(--font-size-xl);line-height:var(--font-line-height-lg);font-weight:700}
+.info-card dl{margin:0}
+.info-card dt{font-weight:500;float:left;clear:left;min-width:4.6em}
+.info-card dd{margin:0 0 var(--spacing-xs);overflow:hidden;color:var(--color-text-secondary)}
+
+/* Day tabs */
+.day-section{padding:var(--spacing-xl) 0 var(--spacing-sm)}
+.day-tabs{position:sticky;top:0;z-index:20;background:var(--color-bg-page);padding:var(--spacing-sm) 0;margin:0 0 var(--spacing-md);display:grid;grid-template-columns:repeat(4,1fr);gap:var(--spacing-sm)}
+.day-tab{font:inherit;cursor:pointer;background:var(--color-bg-surface);color:var(--color-text-primary);border:1px solid var(--color-border-default);border-radius:var(--radius-md);padding:var(--spacing-sm) var(--spacing-xs);text-align:center;min-height:var(--size-control-lg)}
+.day-tab:hover{background:var(--color-bg-subtle);border-color:var(--color-border-strong)}
+.day-tab .tab-day{display:block;font-weight:500;font-size:var(--font-size-md);line-height:var(--font-line-height-md)}
+.day-tab .tab-date{display:block;font-size:var(--font-size-sm);line-height:var(--font-line-height-sm);color:var(--color-text-secondary)}
+.day-tab[aria-selected="true"]{background:var(--color-bg-brand);border-color:var(--color-bg-brand);color:var(--color-text-on-brand)}
+.day-tab[aria-selected="true"]:hover{background:var(--color-bg-brand-hover);border-color:var(--color-bg-brand-hover)}
+.day-tab[aria-selected="true"] .tab-date{color:var(--color-text-on-brand)}
+
+.day-panel[hidden]{display:none}
+.day-head{margin:var(--spacing-xs) 0 var(--spacing-lg)}
+.day-head h3{margin:0;font-size:var(--font-size-xl);line-height:var(--font-line-height-lg);font-weight:700}
+.day-head p{margin:var(--spacing-xs) 0 0;color:var(--color-text-secondary)}
+
+/* Stay (Card: Subtle) */
+.stay-box{margin:0 0 var(--spacing-xl);background:var(--color-bg-subtle);border-radius:var(--radius-lg);padding:var(--spacing-lg) var(--spacing-xl);font-weight:500}
+.stay-box strong{display:block;font-size:var(--font-size-sm);line-height:var(--font-line-height-sm);font-weight:400;color:var(--color-text-secondary)}
+
+/* Timeline (Card: Outlined) */
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline:before{content:"";position:absolute;left:9px;top:var(--spacing-sm);bottom:var(--spacing-sm);width:2px;background:var(--color-border-default)}
+.tl-item{position:relative;padding:0 0 var(--spacing-lg) var(--spacing-2xl)}
+.tl-item:before{content:"";position:absolute;left:0;top:var(--spacing-xs);width:20px;height:20px;border-radius:var(--radius-full);background:var(--color-bg-surface);border:3px solid var(--color-border-strong)}
+.tl-item.tl-key:before{background:var(--color-bg-brand);border-color:var(--color-bg-brand)}
+.tl-time{display:block;font-size:var(--font-size-md);line-height:var(--font-line-height-md);font-weight:700;color:var(--color-text-brand);margin-bottom:var(--spacing-xs)}
+.tl-card{display:flex;flex-direction:column;gap:var(--spacing-sm);background:var(--color-bg-surface);border:1px solid var(--color-border-default);border-radius:var(--radius-lg);padding:var(--spacing-lg)}
+.tl-title{margin:0;font-size:var(--font-size-xl);line-height:var(--font-line-height-lg);font-weight:700}
+.tl-note{margin:0;color:var(--color-text-secondary)}
+.tl-card .map-actions{margin-top:var(--spacing-xs)}
+
+/* Key note (Card: Elevated) */
+.key-note{display:flex;flex-direction:column;gap:var(--spacing-md);margin:0;background:var(--color-bg-surface);border-radius:var(--radius-lg);padding:var(--spacing-xl);box-shadow:var(--elevation-md)}
+.key-note p{margin:0}
+
+/* Notice */
+.notice-section{padding:var(--spacing-xl) 0 var(--spacing-sm)}
+.notice-block{background:var(--color-bg-surface);border:1px solid var(--color-border-default);border-radius:var(--radius-lg);padding:var(--spacing-xl);margin-bottom:var(--spacing-md)}
+.notice-block h3{margin:0 0 var(--spacing-md);font-size:var(--font-size-xl);line-height:var(--font-line-height-lg);font-weight:700}
+.notice-block ul{margin:0;padding-left:var(--spacing-xl)}
+.notice-block li{margin-bottom:var(--spacing-xs)}
+.check-help{margin:0 0 var(--spacing-sm);color:var(--color-text-secondary);font-size:var(--font-size-sm);line-height:var(--font-line-height-sm)}
+.check-list{list-style:none;margin:0;padding:0}
+.check-label{display:flex;gap:var(--spacing-sm);align-items:center;min-height:var(--size-control-md);cursor:pointer}
+
+/* Checkbox */
+.check-label input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin:0;background-color:var(--color-bg-surface);border:2px solid var(--color-border-strong);border-radius:var(--radius-sm);cursor:pointer}
+.check-label input:hover{border-color:var(--color-border-brand)}
+.check-label input:checked{background-color:var(--color-bg-brand);border-color:var(--color-bg-brand);background-repeat:no-repeat;background-position:center;background-size:14px 14px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 7.5l3 3 6-7'/%3E%3C/svg%3E")}
+.check-label input:checked:hover{background-color:var(--color-bg-brand-hover);border-color:var(--color-bg-brand-hover)}
+
+/* Footer */
+.site-footer{margin-top:var(--spacing-2xl);background:var(--color-bg-subtle);border-top:1px solid var(--color-border-default);padding:var(--spacing-xl) 0 var(--spacing-2xl);color:var(--color-text-secondary);font-size:var(--font-size-sm);line-height:var(--font-line-height-sm)}
+.site-footer p{margin:0 0 var(--spacing-xs)}
+.site-footer .foot-title{font-size:var(--font-size-xl);line-height:var(--font-line-height-lg);font-weight:700;color:var(--color-text-primary)}
+
+@media (min-width:480px){
+  .trip-title{font-size:var(--font-size-4xl);line-height:var(--font-line-height-3xl)}
+}
+@media (min-width:620px){
+  .info-grid{grid-template-columns:1fr 1fr}
+  .info-card.wide{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="trip-year">2027 가족여행</p>
+    <h1 class="trip-title">오키나와 가족여행</h1>
+    <p class="trip-dates">2월 17일(수) ~ 2월 20일(토) · 3박 4일</p>
+    <p class="trip-meta">성인 7명, 어린이 2명, 영아 1명 (총 10명) / 렌터카 2대</p>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <section class="info-section" aria-labelledby="info-title">
+      <h2 class="section-title" id="info-title">여행 기본 정보</h2>
+      <div class="info-grid">
+        <article class="info-card">
+          <h3>항공편</h3>
+          <dl>
+            <dt>출국</dt><dd>2월 17일 인천 출발 09:20</dd>
+            <dt>귀국</dt><dd>2월 20일 나하 출발 12:40</dd>
+          </dl>
+        </article>
+        <article class="info-card">
+          <h3>렌터카</h3>
+          <dl>
+            <dt>차량</dt><dd>2대</dd>
+            <dt>수령</dt><dd>2월 17일 나하공항 도착 후</dd>
+            <dt>반납</dt><dd>2월 20일 유아이 렌터카 국제거리점</dd>
+          </dl>
+        </article>
+        <article class="info-card wide">
+          <h3>숙소</h3>
+          <dl>
+            <dt>1~2일 차</dt><dd>Ala Mahaina Condo Hotel (17일, 18일 숙박)
+              <div class="map-actions">
+                <a class="btn-map" href="https://www.google.com/maps/search/?api=1&amp;query=Ala+Mahaina+Condo+Hotel" target="_blank" rel="noopener noreferrer" aria-label="Ala Mahaina Condo Hotel 지도 보기, 새 창">지도 보기</a>
+                <a class="btn-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ala+Mahaina+Condo+Hotel" target="_blank" rel="noopener noreferrer" aria-label="Ala Mahaina Condo Hotel 길찾기, 새 창">길찾기</a>
+              </div>
+            </dd>
+            <dt>3일 차</dt><dd style="margin-top:10px">Hotel Urbansea 2 Matsuo (19일 숙박)
+              <div class="map-actions">
+                <a class="btn-map" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Urbansea+2+Matsuo" target="_blank" rel="noopener noreferrer" aria-label="Hotel Urbansea 2 Matsuo 지도 보기, 새 창">지도 보기</a>
+                <a class="btn-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hotel+Urbansea+2+Matsuo" target="_blank" rel="noopener noreferrer" aria-label="Hotel Urbansea 2 Matsuo 길찾기, 새 창">길찾기</a>
+              </div>
+            </dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section class="day-section" aria-labelledby="day-title">
+      <h2 class="section-title" id="day-title">날짜별 일정</h2>
+
+      <div class="day-tabs" role="tablist" aria-label="여행 날짜 선택">
+        <button type="button" class="day-tab" role="tab" id="tab-day1" aria-controls="panel-day1" aria-selected="true" tabindex="0"><span class="tab-day">DAY 01</span><span class="tab-date">2/17(수)</span></button>
+        <button type="button" class="day-tab" role="tab" id="tab-day2" aria-controls="panel-day2" aria-selected="false" tabindex="-1"><span class="tab-day">DAY 02</span><span class="tab-date">2/18(목)</span></button>
+        <button type="button" class="day-tab" role="tab" id="tab-day3" aria-controls="panel-day3" aria-selected="false" tabindex="-1"><span class="tab-day">DAY 03</span><span class="tab-date">2/19(금)</span></button>
+        <button type="button" class="day-tab" role="tab" id="tab-day4" aria-controls="panel-day4" aria-selected="false" tabindex="-1"><span class="tab-day">DAY 04</span><span class="tab-date">2/20(토)</span></button>
+      </div>
+
+      <!-- DAY 1 -->
+      <div class="day-panel" role="tabpanel" id="panel-day1" aria-labelledby="tab-day1" tabindex="0">
+        <div class="day-head">
+          <h3>2월 17일(수) 인천 출발 → 나하공항 → 츄라우미 수족관</h3>
+          <p>모토부에서 숙박합니다.</p>
+        </div>
+        <p class="stay-box"><strong>오늘의 숙소</strong>Ala Mahaina Condo Hotel</p>
+        <ol class="timeline">
+          <li class="tl-item tl-key"><span class="tl-time">09:20</span>
+            <div class="tl-card"><span class="badge badge-brand">주요 일정</span><h4 class="tl-title">인천공항 출발</h4><p class="tl-note">항공편</p></div></li>
+          <li class="tl-item"><span class="tl-time">11:50 전후</span>
+            <div class="tl-card"><h4 class="tl-title">나하공항 도착 예상</h4><p class="tl-note">입국 수속</p>
+              <div class="map-actions">
+                <a class="btn-map" href="https://www.google.com/maps/search/?api=1&amp;query=Naha+Airport" target="_blank" rel="noopener noreferrer" aria-label="나하공항 지도 보기, 새 창">지도 보기</a>
+                <a class="btn-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Naha+Airport" target="_blank" rel="noopener noreferrer" aria-label="나하공항 길찾기, 새 창">길찾기</a>
+              </div></div></li>
+          <li class="tl-item"><span class="tl-time">11:50 ~ 13:20</span>
+            <div class="tl-card"><h4 class="tl-title">렌터카 수령</h4><p class="tl-note">차량 2대</p></div></li>
+          <li class="tl-item"><span class="tl-time">13:20 ~ 15:20</span>
+            <div class="tl-card"><h4 class="tl-title">츄라우미 수족관으로 이동</h4><p class="tl-note">이동시간 예상</p></div></li>
+          <li class="tl-item tl-key"><span class="tl-time">15:20 ~ 17:20</span>
+            <div class="tl-card"><span class="badge badge-brand">주요 일정</span><h4 class="tl-title">츄라우미 수족관 관람</h4><p class="tl-note">마지막 입장 17:30</p>
+              <div class="map-actions">
+                <a class="btn-map" href="https://www.google.com/maps/search/?api=1&amp;query=Okinawa+Churaumi+Aquarium" target="_blank" rel="noopener noreferrer" aria-label="츄라우미 수족관 지도 보기, 새 창">지도 보기</a>
+                <a class="btn-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Okinawa+Churaumi+Aquarium" target="_blank" rel="noopener noreferrer" aria-label="츄라우미 수족관 길찾기, 새 창">길찾기</a>
+              </div></div></li>
+          <li class="tl-item"><span class="tl-time">17:20 ~ 18:10</span>
+            <div class="tl-card"><h4 class="tl-title">저녁 식사</h4><p class="tl-note">해방환(海邦丸) 등</p>
+              <div class="map-actions">
+                <a class="btn-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B5%B7%E9%82%A6%E4%B8%B8+%E6%9C%AC%E9%83%A8%E7%94%BA" target="_blank" rel="noopener noreferrer" aria-label="해방환 지도 보기, 새 창">지도 보기</a>
+                <a class="btn-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E6%B5%B7%E9%82%A6%E4%B8%B8+%E6%9C%AC%E9%83%A8%E7%94%BA" target="_blank" rel="noopener noreferrer" aria-label="해방환 길찾기, 새 창">길찾기</a>
+              </div></div></li>
+          <li class="tl-item"><span class="tl-time">18:10 ~ 18:35</span>
+            <div class="tl-card"><h4 class="tl-title">스타벅스 방문</h4><p class="tl-note">오키나와 모토부초점</p>
+              <div class="map-actions">
+                <a class="btn-map" href="https://www.google.com/maps/search/?api=1&amp;query=Starbucks+Okinawa+Motobu" target="_blank" rel="noopener noreferrer" aria-label="스타벅스 모토부초점 지도 보기, 새 창">지도 보기</a>
+                <a class="btn-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Starbucks+Okinawa+Motobu" target="_blank" rel="noopener noreferrer" aria-label="스타벅스 모토부초점 길찾기, 새 창">길찾기</a>
+              </div></div></li>
+          <li class="tl-item tl-key"><span class="tl-time">18:45 ~ 19:00</span>
+            <div class="tl-card"><span class="badge badge-brand">주요 일정</span><h4 class="tl-title">호텔 이동 및 체크인</h4><p class="tl-note">Ala Mahaina Condo Hotel</p>
+              <div class="map-actions">
+                <a class="btn-map" href="https://www.google.com/maps/search/?api=1&amp;query=Ala+Mahaina+Condo+Hotel" target="_blank" rel="noopener noreferrer" aria-label="Ala Mahaina Condo Hotel 지도 보기, 새 창">지도 보기</a>
+                <a class="btn-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ala+Mahaina+Condo+Hotel" target="_blank" rel="noopener noreferrer" aria-label="Ala Mahaina Condo Hotel 길찾기, 새 창">길찾기</a>
+              </div></div></li>
+        </ol>
+      </div>
+
+      <!-- DAY 2 -->
+      <div class="day-panel" role="tabpanel" id="panel-day2" aria-labelledby="tab-day2" tabindex="0" hidden>
+        <div class="day-head">
+          <h3>2월 18일(목) 돌고래 쇼 → 비세 후쿠기 가로수길 → 코우리섬</h3>
+          <p>같은 숙소에서 한 번 더 숙박합니다.</p>
+        </div>
+        <p class="stay-box"><strong>오늘의 숙소</strong>Ala Mahaina Condo Hotel</p>
+        <ol class="timeline">
+          <li class="tl-item"><span class="tl-time">08:30 ~ 09:30</span>
+            <div class="tl-card"><h4 class="tl-title">조식 및 준비</h4><p class="tl-note">호텔</p></div></li>
+          <li class="tl-item"><span class="tl-time">09:30 ~ 10:10</span>
+            <div class="tl-card"><h4 class="tl-title">오키짱 극장으로 이동</h4><p class="tl-note">차량</p></div></li>
+          <li class="tl-item tl-key"><span class="tl-time">10:30 ~ 10:50</span>
+            <div class="tl-card"><span class="badge badge-brand">주요 일정</span><h4 class="tl-title">돌고래 쇼 관람</h4><p class="tl-note">오키짱 극장</p><span class="badge badge-warning">공연 시간 재확인 필요</span>
+              <div class="map-actions">
+                <a class="btn-map" href="https://www.google.com/maps/search/?api=1&amp;query=Okichan+Theater+Okinawa" target="_blank" rel="noopener noreferrer" aria-label="오키짱 극장 지도 보기, 새 창">지도 보기</a>
+                <a class="btn-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Okichan+Theater+Okinawa" target="_blank" rel="noopener noreferrer" aria-label="오키짱 극장 길찾기, 새 창">길찾기</a>
+              </div></div></li>
+          <li class="tl-item"><span class="tl-time">11:00 ~ 11:30</span>
+            <div class="tl-card"><h4 class="tl-title">바다거북·매너티 시설 관람</h4><p class="tl-note">무료 관람 구역</p></div></li>
+          <li class="tl-item"><span class="tl-time">11:40 ~ 12:30</span>
+            <div class="tl-card"><h4 class="tl-title">비세 후쿠기 가로수길</h4><p class="tl-note">산책</p>
+              <div class="map-actions">
+                <a class="btn-map" href="https://www.google.com/maps/search/?api=1&amp;query=Bise+Fukugi+Tree+Road" target="_blank" rel="noopener noreferrer" aria-label="비세 후쿠기 가로수길 지도 보기, 새 창">지도 보기</a>
+                <a class="btn-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bise+Fukugi+Tree+Road" target="_blank" rel="noopener noreferrer" aria-label="비세 후쿠기 가로수길 길찾기, 새 창">길찾기</a>
+              </div></div></li>
+          <li class="tl-item"><span class="tl-time">12:30 ~ 13:30</span>
+            <div class="tl-card"><h4 class="tl-title">점심 식사</h4><p class="tl-note">현지 식당</p></div></li>
+          <li class="tl-item"><span class="tl-time">13:30 ~ 14:30</span>
+            <div class="tl-card"><h4 class="tl-title">코우리 오션타워</h4><p class="tl-note">전망 및 관람</p>
+              <div class="map-actions">
+                <a class="btn-map" href="https://www.google.com/maps/search/?api=1&amp;query=Kouri+Ocean+Tower" target="_blank" rel="noopener noreferrer" aria-label="코우리 오션타워 지도 보기, 새 창">지도 보기</a>
+                <a class="btn-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kouri+Ocean+Tower" target="_blank" rel="noopener noreferrer" aria-label="코우리 오션타워 길찾기, 새 창">길찾기</a>
+              </div></div></li>
+          <li class="tl-item"><span class="tl-time">14:40 ~ 15:30</span>
+            <div class="tl-card"><h4 class="tl-title">코우리 비치·코우리 대교</h4><p class="tl-note">사진 및 산책</p>
+              <div class="map-actions">
+                <a class="btn-map" href="https://www.google.com/maps/search/?api=1&amp;query=Kouri+Beach+Okinawa" target="_blank" rel="noopener noreferrer" aria-label="코우리 비치 지도 보기, 새 창">비치 지도</a>
+                <a class="btn-map" href="https://www.google.com/maps/search/?api=1&amp;query=Kouri+Bridge+Okinawa" target="_blank" rel="noopener noreferrer" aria-label="코우리 대교 지도 보기, 새 창">대교 지도</a>
+                <a class="btn-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kouri+Beach+Okinawa" target="_blank" rel="noopener noreferrer" aria-label="코우리 비치 길찾기, 새 창">길찾기</a>
+              </div></div></li>
+          <li class="tl-item"><span class="tl-time">15:30 ~ 16:30</span>
+            <div class="tl-card"><h4 class="tl-title">호텔 복귀</h4><p class="tl-note">자유시간</p>
+              <div class="map-actions">
+                <a class="btn-map" href="https://www.google.com/maps/search/?api=1&amp;query=Ala+Mahaina+Condo+Hotel" target="_blank" rel="noopener noreferrer" aria-label="Ala Mahaina Condo Hotel 지도 보기, 새 창">지도 보기</a>
+                <a class="btn-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ala+Mahaina+Condo+Hotel" target="_blank" rel="noopener noreferrer" aria-label="Ala Mahaina Condo Hotel 길찾기, 새 창">길찾기</a>
+              </div></div></li>
+        </ol>
+      </div>
+
+      <!-- DAY 3 -->
+      <div class="day-panel" role="tabpanel" id="panel-day3" aria-labelledby="tab-day3" tabindex="0" hidden>
+        <div class="day-head">
+          <h3>2월 19일(금) 체크아웃 → 아메리칸 빌리지 → 나하 이동</h3>
+          <p>모토부에서 나하로 숙소를 옮기는 날입니다.</p>
+        </div>
+        <p class="stay-box"><strong>오늘의 숙소</strong>Hotel Urbansea 2 Matsuo</p>
+        <ol class="timeline">
+          <li class="tl-item"><span class="tl-time">08:00 ~ 09:30</span>
+            <div class="tl-card"><h4 class="tl-title">조식 및 짐 정리</h4><p class="tl-note">호텔</p></div></li>
+          <li class="tl-item tl-key"><span class="tl-time">09:30 ~ 10:00</span>
+            <div class="tl-card"><span class="badge badge-brand">주요 일정</span><h4 class="tl-title">체크아웃</h4><p class="tl-note">Ala Mahaina</p></div></li>
+          <li class="tl-item"><span class="tl-time">10:00 ~ 11:30</span>
+            <div class="tl-card"><h4 class="tl-title">아메리칸 빌리지로 이동</h4><p class="tl-note">차량</p></div></li>
+          <li class="tl-item"><span class="tl-time">11:30 ~ 12:30</span>
+            <div class="tl-card"><h4 class="tl-title">점심 식사</h4><p class="tl-note">아메리칸 빌리지</p></div></li>
+          <li class="tl-item"><span class="tl-time">12:30 ~ 14:30</span>
+            <div class="tl-card"><h4 class="tl-title">아메리칸 빌리지·데포 아일랜드</h4><p class="tl-note">쇼핑 및 산책</p>
+              <div class="map-actions">
+                <a class="btn-map" href="https://www.google.com/maps/search/?api=1&amp;query=American+Village+Okinawa" target="_blank" rel="noopener noreferrer" aria-label="아메리칸 빌리지 지도 보기, 새 창">지도 보기</a>
+                <a class="btn-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=American+Village+Okinawa" target="_blank" rel="noopener noreferrer" aria-label="아메리칸 빌리지 길찾기, 새 창">길찾기</a>
+              </div></div></li>
+          <li class="tl-item"><span class="tl-time">14:30 ~ 15:30</span>
+            <div class="tl-card"><h4 class="tl-title">선셋 비치</h4><p class="tl-note">해변 산책</p>
+              <div class="map-actions">
+                <a class="btn-map" href="https://www.google.com/maps/search/?api=1&amp;query=Sunset+Beach+Chatan+Okinawa" target="_blank" rel="noopener noreferrer" aria-label="선셋 비치 지도 보기, 새 창">지도 보기</a>
+                <a class="btn-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sunset+Beach+Chatan+Okinawa" target="_blank" rel="noopener noreferrer" aria-label="선셋 비치 길찾기, 새 창">길찾기</a>
+              </div></div></li>
+          <li class="tl-item"><span class="tl-time">15:30 ~ 16:30</span>
+            <div class="tl-card"><h4 class="tl-title">나하로 이동</h4><p class="tl-note">차량</p></div></li>
+          <li class="tl-item tl-key"><span class="tl-time">16:30 ~ 17:30</span>
+            <div class="tl-card"><span class="badge badge-brand">주요 일정</span><h4 class="tl-title">호텔 체크인</h4><p class="tl-note">Hotel Urbansea 2 Matsuo</p>
+              <div class="map-actions">
+                <a class="btn-map" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Urbansea+2+Matsuo" target="_blank" rel="noopener noreferrer" aria-label="Hotel Urbansea 2 Matsuo 지도 보기, 새 창">지도 보기</a>
+                <a class="btn-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hotel+Urbansea+2+Matsuo" target="_blank" rel="noopener noreferrer" aria-label="Hotel Urbansea 2 Matsuo 길찾기, 새 창">길찾기</a>
+              </div></div></li>
+          <li class="tl-item"><span class="tl-time">18:00 ~ 20:00</span>
+            <div class="tl-card"><h4 class="tl-title">국제거리 관광 및 저녁</h4><p class="tl-note">자유시간</p>
+              <div class="map-actions">
+                <a class="btn-map" href="https://www.google.com/maps/search/?api=1&amp;query=Kokusai+Street+Naha" target="_blank" rel="noopener noreferrer" aria-label="국제거리 지도 보기, 새 창">지도 보기</a>
+                <a class="btn-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kokusai+Street+Naha" target="_blank" rel="noopener noreferrer" aria-label="국제거리 길찾기, 새 창">길찾기</a>
+              </div></div></li>
+        </ol>
+      </div>
+
+      <!-- DAY 4 -->
+      <div class="day-panel" role="tabpanel" id="panel-day4" aria-labelledby="tab-day4" tabindex="0" hidden>
+        <div class="day-head">
+          <h3>2월 20일(토) 체크아웃 → 렌터카 반납 → 나하공항 → 인천</h3>
+          <p>12:40 비행기라 아침 일정이 빠듯합니다.</p>
+        </div>
+        <div class="key-note"><span class="badge badge-warning">꼭 확인</span><p>렌터카는 유아이 렌터카 국제거리점에 반납합니다. 국제거리점은 공항 셔틀 이용 지점이 아니므로 공항까지 갈 별도 이동 수단(모노레일 또는 택시)을 준비해야 합니다.</p></div>
+        <ol class="timeline" style="margin-top:20px">
+          <li class="tl-item"><span class="tl-time">07:30 ~ 08:15</span>
+            <div class="tl-card"><h4 class="tl-title">기상 및 짐 정리</h4><p class="tl-note">호텔</p></div></li>
+          <li class="tl-item"><span class="tl-time">08:15 ~ 08:30</span>
+            <div class="tl-card"><h4 class="tl-title">호텔 체크아웃</h4><p class="tl-note">Urbansea 2</p></div></li>
+          <li class="tl-item"><span class="tl-time">08:30 ~ 08:45</span>
+            <div class="tl-card"><h4 class="tl-title">렌터카 반납점으로 이동</h4><p class="tl-note">국제거리점</p></div></li>
+          <li class="tl-item tl-key"><span class="tl-time">08:45 ~ 09:15</span>
+            <div class="tl-card"><span class="badge badge-brand">주요 일정</span><h4 class="tl-title">렌터카 반납</h4><p class="tl-note">차량 2대 / 유아이 렌터카 국제거리점</p>
+              <div class="map-actions">
+                <a class="btn-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%A6%E3%82%A2%E3%82%A4%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC+%E5%9B%BD%E9%9A%9B%E9%80%9A%E3%82%8A%E5%BA%97" target="_blank" rel="noopener noreferrer" aria-label="렌터카 반납점 지도 보기, 새 창">지도 보기</a>
+                <a class="btn-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%83%A6%E3%82%A2%E3%82%A4%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC+%E5%9B%BD%E9%9A%9B%E9%80%9A%E3%82%8A%E5%BA%97" target="_blank" rel="noopener noreferrer" aria-label="렌터카 반납점 길찾기, 새 창">길찾기</a>
+              </div></div></li>
+          <li class="tl-item"><span class="tl-time">09:15 ~ 09:30</span>
+            <div class="tl-card"><h4 class="tl-title">공항 이동 준비</h4><p class="tl-note">모노레일 또는 택시</p></div></li>
+          <li class="tl-item"><span class="tl-time">09:30 ~ 10:10</span>
+            <div class="tl-card"><h4 class="tl-title">나하공항으로 이동</h4><p class="tl-note">교통편에 따라 변동</p>
+              <div class="map-actions">
+                <a class="btn-map" href="https://www.google.com/maps/search/?api=1&amp;query=Naha+Airport" target="_blank" rel="noopener noreferrer" aria-label="나하공항 지도 보기, 새 창">지도 보기</a>
+                <a class="btn-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Naha+Airport&amp;travelmode=transit" target="_blank" rel="noopener noreferrer" aria-label="나하공항 대중교통 길찾기, 새 창">길찾기</a>
+              </div></div></li>
+          <li class="tl-item"><span class="tl-time">10:10 ~ 12:40</span>
+            <div class="tl-card"><h4 class="tl-title">체크인 및 출국 수속</h4><p class="tl-note">항공편</p></div></li>
+          <li class="tl-item tl-key"><span class="tl-time">12:40</span>
+            <div class="tl-card"><span class="badge badge-brand">주요 일정</span><h4 class="tl-title">나하공항 출발</h4><p class="tl-note">인천행</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="notice-section" aria-labelledby="notice-title">
+      <h2 class="section-title" id="notice-title">안내 사항</h2>
+
+      <div class="notice-block">
+        <h3>미확정 일정</h3>
+        <ul>
+          <li>돌고래 쇼 공연 시간은 다시 확인해야 합니다.</li>
+          <li>츄라우미 수족관 운영시간과 마지막 입장(17:30)을 확인해야 합니다.</li>
+          <li>10명이 함께 갈 수 있는 식당인지 확인해야 합니다.</li>
+        </ul>
+      </div>
+
+      <div class="notice-block">
+        <h3>여행 전 최종 확인</h3>
+        <p class="check-help">체크한 내용은 이 기기에만 저장됩니다.</p>
+        <ul class="check-list" id="checkList">
+          <li><label class="check-label"><input type="checkbox" data-key="c1"><span>출국 및 귀국 항공편 시간 확인</span></label></li>
+          <li><label class="check-label"><input type="checkbox" data-key="c2"><span>렌터카 수령 및 반납 지점 확인</span></label></li>
+          <li><label class="check-label"><input type="checkbox" data-key="c3"><span>렌터카 카시트 예약 확인</span></label></li>
+          <li><label class="check-label"><input type="checkbox" data-key="c4"><span>호텔 체크인 위치 및 방법 확인</span></label></li>
+          <li><label class="check-label"><input type="checkbox" data-key="c5"><span>돌고래 쇼 공연 시간 확인</span></label></li>
+          <li><label class="check-label"><input type="checkbox" data-key="c6"><span>츄라우미 수족관 운영시간 확인</span></label></li>
+          <li><label class="check-label"><input type="checkbox" data-key="c7"><span>식당 10명 이용 가능 여부 확인</span></label></li>
+          <li><label class="check-label"><input type="checkbox" data-key="c8"><span>마지막 날 공항 이동 교통편 예약</span></label></li>
+          <li><label class="check-label"><input type="checkbox" data-key="c9"><span>여행자보험 및 여권 확인</span></label></li>
+        </ul>
+      </div>
+
+      <div class="notice-block">
+        <h3>알아두세요</h3>
+        <ul>
+          <li>이 일정은 계획용 시간표입니다. 항공편 도착 시간, 교통 상황, 입국 수속, 현지 운영시간에 따라 바뀔 수 있습니다.</li>
+          <li>지도 버튼은 구글 지도 앱 또는 브라우저가 새 창으로 열립니다. 길찾기는 현재 위치에서 목적지까지 안내합니다.</li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="foot-title">모두 건강하게, 즐거운 오키나와 여행 되세요.</p>
+    <p>일정이 바뀌면 이 페이지에 바로 반영해서 알려드릴게요.</p>
+  </div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+(function ($) {
+  'use strict';
+
+  var $tabs = $('.day-tab');
+  var $panels = $('.day-panel');
+
+  function activate(index, moveFocus) {
+    $tabs.each(function (i) {
+      var on = i === index;
+      $(this).attr({ 'aria-selected': on ? 'true' : 'false', tabindex: on ? '0' : '-1' });
+    });
+    $panels.each(function (i) {
+      if (i === index) { $(this).removeAttr('hidden'); } else { $(this).attr('hidden', ''); }
+    });
+    if (moveFocus) { $tabs.eq(index).trigger('focus'); }
+    if (window.history && history.replaceState) {
+      history.replaceState(null, '', '#day' + (index + 1));
+    }
+  }
+
+  $tabs.on('click', function () {
+    activate($tabs.index(this), false);
+  });
+
+  $tabs.on('keydown', function (e) {
+    var i = $tabs.index(this);
+    var last = $tabs.length - 1;
+    var next = null;
+    if (e.key === 'ArrowRight') { next = i === last ? 0 : i + 1; }
+    else if (e.key === 'ArrowLeft') { next = i === 0 ? last : i - 1; }
+    else if (e.key === 'Home') { next = 0; }
+    else if (e.key === 'End') { next = last; }
+    if (next !== null) {
+      e.preventDefault();
+      activate(next, true);
+    }
+  });
+
+  /* 첫 화면: 주소 해시 > 여행 중이면 오늘 날짜 > DAY 01 */
+  function pickInitial() {
+    var m = /^#day([1-4])$/.exec(window.location.hash);
+    if (m) { return parseInt(m[1], 10) - 1; }
+    var now = new Date();
+    var start = new Date(2027, 1, 17);
+    var diff = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - start) / 86400000);
+    if (diff >= 0 && diff <= 3) { return diff; }
+    return 0;
+  }
+  activate(pickInitial(), false);
+
+  /* 체크리스트 (이 기기에만 저장) */
+  var STORE = 'okinawa2027-check';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(STORE) || '{}'); } catch (err) { saved = {}; }
+  $('#checkList input').each(function () {
+    var key = $(this).data('key');
+    if (saved[key]) { $(this).prop('checked', true); }
+  }).on('change', function () {
+    saved[$(this).data('key')] = $(this).prop('checked');
+    try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch (err) { /* 저장 불가 시 무시 */ }
+  });
+})(jQuery);
+</script>
+</body>
+</html>
